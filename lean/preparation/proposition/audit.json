@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural-number cutoff agrees with the integer formula because k ≤ g. The inequality includes m = L. If L = 1 then m = 1 forces genus zero, so there are no such eligible starts for k ≥ 4.",
+      "clause": "initial-domain",
+      "conclusion": "The criterion applies on exactly the domain in the first sentence of Question 8.2.",
+      "definitions": "The genus is the finite gap-set cardinality. The natural-domain predicate requires 1 ≤ k ≤ g and a least positive member m with m + k ≤ g + 1. Under k ≤ g this is equivalent to m ≤ L = g − k + 1.",
+      "dependencies": "The frozen natural-domain and gap definitions use IsLeast and Set.ncard. The paper's Definition 2.2 and Lemma 2.3(4) set the domain and order convention.",
+      "hypotheses": "The target assumes 4 ≤ k, finite complement of size g and the natural-domain predicate. The additive submonoid structure supplies zero and closure of the initial set.",
+      "nonvacuity": "A start with gaps {1, 2, 3, 5, 6, 7, 9} has g = 7, k = 4 and m = L = 4.",
+      "quantifiers": "For every natural rank k, genus g, and initial additive submonoid S of the nonnegative integers, the assertion applies whenever the stated hypotheses hold.",
+      "scope_and_credit": "The quantified domain is Serradilla-Merinero's first clause on page 18, with the domain notation introduced on pages 4–5. https://arxiv.org/pdf/2612.26281v1#page=18",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sorting finite sets yields no duplicate entries, and the strict filter excludes a gap equal to L. The member filter includes a member equal to L and excludes zero.",
+      "clause": "initial-lists",
+      "conclusion": "Exactly L minus the number of listed members of S are gaps in [1,L]. The other gaps outside upper therefore number exactly as many as the listed members. The shared length is positive because m appears in the member list.",
+      "definitions": "The finite gap set is sorted in decreasing order, with its first k − 1 entries forming upper. The remaining gaps are filtered by L < n. The finite interval from 1 through L is filtered by membership in S and sorted in increasing order.",
+      "dependencies": "The two frozen list definitions use Finset.Icc, filter and sort. Strictness of the kth gap bound follows from Lemma 2.3(4) or direct counting.",
+      "hypotheses": "Since m is a member at most L, the kth gap exceeds L. All upper gaps therefore exceed L, and exactly L initial gaps lie outside upper.",
+      "nonvacuity": "For g = 9 and k = 4, the passing example has upper {13, 11, 10}, the decreasing later list 8, 7, and the increasing member list 3, 6.",
+      "quantifiers": "The lists and their common length are determined once for each admissible starting semigroup and rank.",
+      "scope_and_credit": "Definition 2.2 supplies the starting order and A. The two fixed lists express the criterion derived for Question 8.2. https://arxiv.org/pdf/2612.26281v1#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero cannot be removed because multiplicity is a positive member. Every inserted gap in the forced orbit is above L and every removed member is at most L.",
+      "clause": "semigroups-and-swaps",
+      "conclusion": "Each raw swap preserves zero and gap count by exchanging one member with one gap. The closure predicate decides whether the resulting cofinite set is a numerical semigroup.",
+      "definitions": "Gaps are the complement in the nonnegative integers. The kth gap is a gap with exactly k − 1 larger gaps. A raw step removes the least positive member and inserts that gap. The numerical semigroup predicate requires zero, closure under addition and finite complement.",
+      "dependencies": "Definition 2.2 gives the transform and preservation of genus, Lemma 2.3(4) supplies the cutoff, and Proposition 5.1 records the step invariants.",
+      "hypotheses": "A raw input has a finite gap set of size g, admissible rank and least positive member in the natural domain. The initial numerical semigroup satisfies these conditions.",
+      "nonvacuity": "In the paper's rank-four example the first two swaps remove 6 then 7 and insert 9 then 8, leaving a cofinite second output with 17 as a gap even though both 8 and 9 are present.",
+      "quantifiers": "A raw transition chooses the unique least positive member and unique kth largest gap of its current cofinite set.",
+      "scope_and_credit": "Serradilla-Merinero defines the transform on page 4 and distinguishes its set output from the closure test. https://arxiv.org/pdf/2612.26281v1#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero and the final state both undergo the closure check. A shorter orbit fails the no-next condition, and a longer one would need a step beyond the natural domain.",
+      "clause": "whole-orbit",
+      "conclusion": "A complete orbit requires the forced sequence through its natural stopping point to consist entirely of numerical semigroups. Its closure is equivalent to passage of the two tests at each list position.",
+      "definitions": "The two sorted prefixes determine the raw state at every index through r. Its least positive member and kth gap come from the next entries of the ordered lists while any pair remains.",
+      "dependencies": "The frozen sequence predicate and the gap-set invariant establish all raw transitions, while Lemma 2.3(1) and Proposition 3.1 give the closure induction.",
+      "hypotheses": "The starting set is a numerical semigroup. At each nonterminal index its forced least positive member lies at most L, and the unchanged genus supports the same gap rank.",
+      "nonvacuity": "For the starting gap set {1, 2, 3, 4, 5, 8, 9, 10, 11, 15, 17} at k = 4, the first raw output fails closure but the second regains it. The complete-orbit predicate fails because it requires both outputs to be closed.",
+      "quantifiers": "CompleteOrbit existentially chooses a sequence of sets with a fixed start. It checks every transition index below steps and every state index at most steps.",
+      "scope_and_credit": "Proposition 5.1 records the orbit invariants, and Proposition 5.6 shows the need to test beyond the first successful swap. https://arxiv.org/pdf/2612.26281v1#page=9",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The double exceeds bⱼ, so its membership is unaffected by insertion of bⱼ itself or by removal of a member at most L. A double greater than the largest gap always passes.",
+      "clause": "double-test",
+      "conclusion": "The sum bⱼ + bⱼ lies in the resulting set exactly when it is outside A.",
+      "definitions": "The test excludes 2bⱼ from upper, which contains exactly the omissions above bⱼ in the reduced set.",
+      "dependencies": "This is Proposition 3.1(a) and the type (A) obstruction of Proposition 3.3(1).",
+      "hypotheses": "The selected gap is positive and greater than L. The member being removed is at most L.",
+      "nonvacuity": "With g = 6, k = 4 and initial gaps {1, 2, 4, 5, 7, 8}, the only inserted gap is 4, and 8 lies in A. The mixed test passes and the double alone obstructs closure.",
+      "quantifiers": "For every position in the later list the first conjunct tests twice the gap selected at that position.",
+      "scope_and_credit": "This tests the obstruction cited on pages 5–6. Counting its occurrences is the second question in Question 8.2. https://arxiv.org/pdf/2612.26281v1#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first step the inserted prefix is empty. The current multiplicity is already in the removed prefix. The zero summand gives the newly inserted gap and imposes no condition.",
+      "clause": "mixed-sum-test",
+      "conclusion": "The test excludes precisely the positive members of the reduced set that would give a forbidden sum with bⱼ.",
+      "definitions": "The reduced set contains the initial members outside the removed prefix and the previously inserted gaps. Lean's zero-based index removes j.val + 1 members and includes j.val previously inserted gaps. Its disjunction is membership in the union excluded by the test.",
+      "dependencies": "Proposition 3.1(b) gives the mixed sums and Theorem 3.2 derives the corresponding difference test. The frozen predicate substitutes the two fixed prefixes for the reduced set.",
+      "hypotheses": "Every upper gap a is strictly greater than the inserted bⱼ, so a − bⱼ is positive and natural subtraction is exact.",
+      "nonvacuity": "In Proposition 5.6 at rank four, S has p-list 6, 7 and b-list 9, 8. At the second step a = 17 gives a − b₂ = 9, detected through the previously inserted prefix. The second double is 16, which passes.",
+      "quantifiers": "Every later-list position checks every a belonging to the fixed upper list.",
+      "scope_and_credit": "The one-step condition is due to Serradilla-Merinero, and Proposition 5.6 supplies the later-step witness. https://arxiv.org/pdf/2612.26281v1#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This includes r = 1 and the possibility that L + 1 was already a member of the starting semigroup. Exact stopping prevents the empty prefix from qualifying for any eligible start.",
+      "clause": "exact-length-and-endpoint",
+      "conclusion": "The forced complete orbit has r swaps and the terminal set has no positive member below L + 1. It contains L + 1 because all gaps in A are greater than L + 1, so it has multiplicity L + 1 and no further natural-domain step.",
+      "definitions": "Set.Icc 1 L is the inclusive interval [1,L]. The final set keeps exactly the integers outside this interval and outside upper.",
+      "dependencies": "The terminal Lean set equality and the no-next requirement encode the stopping state. Multiplicity L + 1 follows from that equality and the rank bound.",
+      "hypotheses": "All tests pass for the sequence to be an orbit of numerical semigroups. The raw sequence length and endpoint follow from the list invariant and the domain bound.",
+      "nonvacuity": "In the passing two-step example with L = 6 the endpoint has gaps {1, 2, 3, 4, 5, 6, 10, 11, 13} and least positive member 7.",
+      "quantifiers": "The target compares every natural step count and every candidate final subset of the nonnegative integers.",
+      "scope_and_credit": "Question 8.2 specifies the terminal gap set. Proposition 5.1 and Corollary 5.5 give the count invariant and the same endpoint in the special case treated by the paper. https://arxiv.org/pdf/2612.26281v1#page=18",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "562e27e710004eb8803f5ab4b6845e058dd1c850cbca763e42198ca51bb8d5f7",
+  "repository": "lean4human/L4H-20261217-220033-2FD8-SerradillaMerineroCompleteGapSwapOrbits",
+  "reviewer_operation": "site-review-1wCwl2rF6QkMiVjanIF4d10qeVvGQ9z3HBT6THkq7j8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 18 of arXiv:2612.26281v1 gives the problem and endpoint in the first sentence of Question 8.2. The stored author, version, date, open-as-of citation and locator match that source. Definition 2.2 is on page 4, Lemma 2.3(4) spans pages 4–5, and Proposition 3.3 spans pages 5–6 with item (1) on page 6. Proposition 3.1 and Theorem 3.2 on page 5 justify both closure tests. Proposition 5.1 on page 9 supplies the one-step orbit invariants. Corollary 5.5 on page 11 proves the special case F < 2m, and Proposition 5.6 on pages 11–12 supplies later-step failures. The fixed initial-list criterion is the registered answer to the first sentence. The counting question in the next sentence is separate. https://arxiv.org/pdf/2612.26281v1\n\nThe initial kth gap exceeds L by Lemma 2.3(4). Equivalently, if it were at most L, all L initial gaps outside A would lie in [1,L], which already contains m. Thus the L initial gaps outside A split into the L − r gaps of [1,L] and the r gaps of the b-list, where r is the number of positive members in [1,L]. In particular the lists have equal positive length. After t swaps the gaps are the original gaps with the first t b-values deleted and the first t p-values added. This preserves zero, the finite complement of size g, and the upper gaps A. For every t < r the least positive member is p at position t + 1 and the kth gap is b at position t + 1. Both are uniquely determined, and p at position t + 1 is at most L. At t = r the gaps are [1,L] together with A. Every element of A exceeds L + 1, so L + 1 is the least positive member and no further step meets the domain bound. This establishes the forced sequence and stopping state at the level of sets, including when a raw intermediate state loses closure.\n\nAt a step starting from a numerical semigroup, deleting its least positive member preserves closure. The only remaining sums to test add the inserted gap to itself or to a positive member of the reduced set. Both are strictly above the inserted gap, where the only omissions in the reduced set are A. A mixed sum equals a gap a in A exactly when its positive summand is a − bⱼ. This difference is positive because every a in A exceeds bⱼ, so Lean's natural subtraction agrees with the integer difference. Lean's zero-based index uses a removed prefix of length j.val + 1 and a previously inserted prefix of length j.val. Induction proves that global passage implies closure at every state. Conversely, closure of each pair of successive states forces both tests by the same one-step equivalence. The unique terminal index and set give the stated equivalence for every proposed step count and last set.\n\nThe pinned GitHub README and Lean target match FrozenREADME.md and FrozenTarget.lean byte for byte. The target SHA-256 matches the review context and the admin record's embedded Lean input matches the frozen target. The local paper PDF matches the versioned arXiv download byte for byte and its layout text matches the supplied text extract. The stored English mirrors the frozen manuscript and the admin preview. The English and Simplified Chinese agree on the hypotheses, both list orders and the positive equal length, the domain-wide biconditional, both tests including their unequal prefix lengths, the exact step count, the endpoint, the multiplicity and the reference locators.\n\nLean 4.35.0 elaborated the frozen proposition using locally available Mathlib build artifacts. The derivation in criterion.md agrees with the gap-set invariant and the two closure tests proved above. An independent semigroup-tree enumeration through genus 14 checked 9,135 eligible pairs of a semigroup and rank and 11,008 raw steps. Direct recalculation of each raw step and closure by gap decompositions agreed with the list invariant, the stopping condition and the criterion in every pair. In 4,114 pairs all states were numerical semigroups.",
+  "source_digest": "375eaef572c92059741e3c3ce0ea10d9fe9db310eebe2cbae6ba748c9893f58f",
+  "target_id": "proposition"
+}
