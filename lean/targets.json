@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "17528d43da055292777c6612ed1607fa6d452cbf9a2957d0709ebb96d44f80fe",
-      "source": {
-        "revision": "762c0c67c27f067c85c37b8a94f2148dfea6aa77",
-        "path": "README.md",
-        "sha256": "375eaef572c92059741e3c3ce0ea10d9fe9db310eebe2cbae6ba748c9893f58f",
-        "authors": [
-          "José Miguel Serradilla-Merinero"
-        ],
-        "locator": "Section 8, Question 8.2, first clause, page 18.",
-        "prior_credit": "José Miguel Serradilla-Merinero posed the problem and established the single-step closure criterion and orbit invariants."
-      },
       "reading": {
         "en": {
           "statement": "Fix $k\\ge 4$ and a numerical semigroup $S\\subseteq\\mathbb N_0$ of genus $g$ and multiplicity $m\\le L=g-k+1$, with $k\\le g$. Let $A=A_k(S)$ be the $k-1$ largest gaps of $S$. Sort the gaps above $L$ outside $A$ in decreasing order $b_1>\\cdots>b_r$. The positive members of $S$ at most $L$ form an increasing list $p_1<\\cdots<p_r$ of the same length, and $r\\ge 1$.\n\nThe whole natural-domain $T_k$-orbit consists of numerical semigroups if and only if both conditions hold for each $1\\le j\\le r$.\n\n1. $2b_j\\notin A$.\n\n2. For each $a\\in A$, the positive difference $a-b_j$ is outside $(S\\setminus\\{p_1,\\ldots,p_j\\})\\cup\\{b_1,\\ldots,b_{j-1}\\}$.\n\nWhen both tests pass throughout, the orbit has exactly $r$ steps. Its last state is the numerical semigroup $\\mathbb N_0\\setminus([1,L]\\cup A)$ of multiplicity $L+1$.",
@@ -35,7 +23,43 @@
           "title": "完整大空缺交换轨道的判据",
           "value": "刻画全程保持数值半群的初始半群，并确定停止时的状态。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The initial m ≤ L guarantees at least one swap. The case m = L gives a single swap and an empty previously inserted prefix. Newly removed members lie at or below L, and the inserted gaps are strictly above L. At the endpoint there is no positive member at or below L, and L + 1 is present because every gap in A is larger than the initial kth gap, which is at least L + 1.",
+        "correspondence": {
+          "conclusion": "Both initial lists have the same positive length r. For each proposed step count and last set, a complete orbit exists exactly when both tests pass at all r positions, the step count is r, and the last set is the complement of the union of [1,L] with A. Its multiplicity is L + 1.",
+          "correspondence": "After t raw steps the removed members and inserted gaps are the two initial prefixes of length t. At step j in one-based notation, the remaining set before insertion uses a removed prefix of length j and an inserted prefix of length j − 1. Every possible new closure obstruction is a double or a mixed sum above bⱼ, where the only omissions are the gaps in A. These are exactly the two tests in the frozen Lean predicate.",
+          "definitions": "The rank starts at one from the largest gap. A is the set of the first k − 1 initial gaps, represented by the fixed list upper. The b-list is the remaining initial gaps above L, in decreasing order. The p-list is the initial positive members at most L, in increasing order. Each raw step removes the current least positive member and inserts the current kth largest gap. A complete orbit also requires every state to be a numerical semigroup and the last state to admit no further raw step.",
+          "hypotheses": "The initial object is an additive submonoid of the nonnegative integers with finite complement of size g. The rank k satisfies 4 ≤ k ≤ g, and the initial multiplicity satisfies m ≤ L = g − k + 1.",
+          "reviewer": "site-review-1wCwl2rF6QkMiVjanIF4d10qeVvGQ9z3HBT6THkq7j8",
+          "scope": "This reviews frozen 2FD8 revision 1 and the first sentence of Question 8.2. The polynomial count of type (A) failures is the second question in Question 8.2. The review includes the mathematical derivation, correspondence to the frozen proposition, and the stored English and Simplified Chinese.",
+          "source_statement": "José Miguel Serradilla-Merinero, Beyond quasi-ordinarization: swapping the multiplicity for a large gap, arXiv:2612.26281v1, 16 December 2026, Section 8, Question 8.2, first sentence, page 18. It asks for the eligible starts whose whole orbit consists of numerical semigroups and specifies the endpoint by its gaps. https://arxiv.org/pdf/2612.26281v1#page=18"
+        },
+        "dependencies": "The paper supplies the definitions and domain in Definition 2.2 and Lemma 2.3(4), single-step closure in Proposition 3.1 and Theorem 3.2, the double obstruction in Proposition 3.3(1), and genus and multiplicity invariants in Proposition 5.1. Corollary 5.5 gives the complete-orbit special case with F < 2m, and Proposition 5.6 shows that first-step success alone is insufficient. The Lean file uses Mathlib's additive submonoids, finite set cardinality, finite intervals and list sorting. https://arxiv.org/pdf/2612.26281v1",
+        "domains": "All numerical semigroups on the nonnegative integers with any genus and rank meeting the natural-domain inequalities. The raw transition applies to cofinite sets along the sequence, and closure is a separate requirement on every state from index zero through the exact stopping index.",
+        "evidence": {
+          "audit_sha256": "bb7ac5f3c21c17af28fb26c07e39e8d270a2e1488cf55b590a6ba8bf659cdbc3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "562e27e710004eb8803f5ab4b6845e058dd1c850cbca763e42198ca51bb8d5f7"
+        },
+        "nonvacuity": "For k = 4, the semigroup with gaps {1, 2, 4, 5, 7, 8, 10, 11, 13} has L = 6 and succeeds in two swaps, with members 3 and 6 removed and gaps 8 and 7 inserted. The paper's semigroup generated by 6, 7, 15 and 16 passes the first swap and fails the second, since 8 + 9 = 17 and 9 was inserted at the first swap. https://arxiv.org/pdf/2612.26281v1#page=12",
+        "preparer": "site-publication-762c0c67c27f067c85c37b8a94f2148dfea6aa77",
+        "reviewer": "site-review-1wCwl2rF6QkMiVjanIF4d10qeVvGQ9z3HBT6THkq7j8",
+        "source_sha256": "375eaef572c92059741e3c3ce0ea10d9fe9db310eebe2cbae6ba748c9893f58f",
+        "target_digest": "17528d43da055292777c6612ed1607fa6d452cbf9a2957d0709ebb96d44f80fe"
+      },
+      "source": {
+        "authors": [
+          "José Miguel Serradilla-Merinero"
+        ],
+        "locator": "Section 8, Question 8.2, first clause, page 18.",
+        "path": "README.md",
+        "prior_credit": "José Miguel Serradilla-Merinero posed the problem and established the single-step closure criterion and orbit invariants.",
+        "revision": "762c0c67c27f067c85c37b8a94f2148dfea6aa77",
+        "sha256": "375eaef572c92059741e3c3ce0ea10d9fe9db310eebe2cbae6ba748c9893f58f"
+      },
+      "state": "ready",
+      "target_digest": "17528d43da055292777c6612ed1607fa6d452cbf9a2957d0709ebb96d44f80fe"
     }
   }
 }
