@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix $k\\ge 4$ and a numerical semigroup $S\\subseteq\\mathbb N_0$ of genus $g$ and multiplicity $m\\le L=g-k+1$, with $k\\le g$.",
+      "id": "initial-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 4 ≤ k → ∀ (g : ℕ) (S : AddSubmonoid ℕ),\n    ∀ h : (serradillaGaps (S : Set ℕ)).Finite,\n      (serradillaGaps (S : Set ℕ)).ncard = g → serradillaNaturalDomain g k S →\n      let L := g - k + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A=A_k(S)$ be the $k-1$ largest gaps of $S$. Sort the gaps above $L$ outside $A$ in decreasing order $b_1>\\cdots>b_r$. The positive members of $S$ at most $L$ form an increasing list $p_1<\\cdots<p_r$ of the same length, and $r\\ge 1$.",
+      "id": "initial-lists",
+      "lean_fragment": "      let L := g - k + 1\n      let gaps := serradillaInitialGaps S h\n      let upper := gaps.take (k - 1)\n      let members := serradillaInitialMembers S L\n      let later := (gaps.drop (k - 1)).filter (fun n => L < n)\n      0 < members.length ∧ members.length = later.length ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A numerical semigroup is an additive submonoid of the nonnegative integers with finite complement. Its genus is its number of gaps. The multiplicity is its least positive member. Each swap removes the current multiplicity and inserts the gap at the fixed rank counted from the largest gap.",
+      "id": "semigroups-and-swaps",
+      "lean_fragment": "/-- The complement in the nonnegative integers. -/\ndef serradillaGaps (U : Set ℕ) : Set ℕ :=\n  {n | n ∉ U}\n\ndef serradillaLargerGaps (U : Set ℕ) (f : ℕ) : Set ℕ :=\n  {n | f < n ∧ n ∈ serradillaGaps U}\n\n/-- Rank is counted down from the largest gap, starting at one. -/\ndef serradillaIsKthGap (U : Set ℕ) (k f : ℕ) : Prop :=\n  f ∈ serradillaGaps U ∧ (serradillaLargerGaps U f).ncard + 1 = k\n\ndef serradillaPositiveMembers (U : Set ℕ) : Set ℕ :=\n  {n | 0 < n ∧ n ∈ U}\n\n/-- Given genus `g`, the natural domain is `1 ≤ k ≤ g` and `m + k ≤ g + 1`. -/\ndef serradillaNaturalDomain (g k : ℕ) (U : Set ℕ) : Prop :=\n  1 ≤ k ∧ k ≤ g ∧\n    ∃ m : ℕ, IsLeast (serradillaPositiveMembers U) m ∧ m + k ≤ g + 1\n\n/-- A raw natural-domain step removes the current least positive member and inserts\nthe current kth largest gap. The output is a set of naturals, which can fail closure. -/\ndef serradillaGapSwap (g k : ℕ) (U V : Set ℕ) : Prop :=\n  (serradillaGaps U).Finite ∧ (serradillaGaps U).ncard = g ∧ 1 ≤ k ∧ k ≤ g ∧\n    ∃ m f : ℕ, IsLeast (serradillaPositiveMembers U) m ∧ m + k ≤ g + 1 ∧\n      serradillaIsKthGap U k f ∧ V = (U \\ {m}) ∪ {f}\n\ndef serradillaIsNumericalSemigroup (U : Set ℕ) : Prop :=\n  0 ∈ U ∧ (∀ x ∈ U, ∀ y ∈ U, x + y ∈ U) ∧ (serradillaGaps U).Finite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The whole natural-domain $T_k$-orbit consists of numerical semigroups if and only if both conditions hold for each $1\\le j\\le r$.",
+      "id": "whole-orbit",
+      "lean_fragment": "/-- All states, including the endpoint, are numerical semigroups, and the\nendpoint has no further natural-domain swap. -/\ndef serradillaCompleteOrbit (g k : ℕ) (start : Set ℕ) (steps : ℕ) (last : Set ℕ) : Prop :=\n  ∃ orbit : ℕ → Set ℕ,\n    orbit 0 = start ∧\n    (∀ j < steps, serradillaGapSwap g k (orbit j) (orbit (j + 1))) ∧\n    (∀ j ≤ steps, serradillaIsNumericalSemigroup (orbit j)) ∧\n    orbit steps = last ∧ (¬ ∃ next, serradillaGapSwap g k last next)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. $2b_j\\notin A$.",
+      "id": "double-test",
+      "lean_fragment": "def serradillaFiniteTests (U : Set ℕ) (upper members later : List ℕ) : Prop :=\n  ∀ j : Fin later.length,\n    let b := later.get j\n    2 * b ∉ upper ∧\n      ∀ a ∈ upper,\n        ¬ ((a - b ∈ U ∧ a - b ∉ members.take (j.val + 1)) ∨ a - b ∈ later.take j.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For each $a\\in A$, the positive difference $a-b_j$ is outside $(S\\setminus\\{p_1,\\ldots,p_j\\})\\cup\\{b_1,\\ldots,b_{j-1}\\}$.",
+      "id": "mixed-sum-test",
+      "lean_fragment": "/-- The tests use only the initial set and lists. At zero-based position `j`,\nthe removed prefix has length `j + 1` and the previously inserted prefix has length `j`. -/\ndef serradillaFiniteTests (U : Set ℕ) (upper members later : List ℕ) : Prop :=\n  ∀ j : Fin later.length,\n    let b := later.get j\n    2 * b ∉ upper ∧\n      ∀ a ∈ upper,\n        ¬ ((a - b ∈ U ∧ a - b ∉ members.take (j.val + 1)) ∨ a - b ∈ later.take j.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When both tests pass throughout, the orbit has exactly $r$ steps. Its last state is the numerical semigroup $\\mathbb N_0\\setminus([1,L]\\cup A)$ of multiplicity $L+1$.",
+      "id": "exact-length-and-endpoint",
+      "lean_fragment": "        ∀ (steps : ℕ) (last : Set ℕ),\n          serradillaCompleteOrbit g k S steps last ↔\n            serradillaFiniteTests S upper members later ∧\n              steps = members.length ∧ last = {n | n ∉ Set.Icc 1 L ∧ n ∉ upper}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-762c0c67c27f067c85c37b8a94f2148dfea6aa77",
+  "reading": {
+    "en": {
+      "contribution": "The criterion sorts two lists from the starting semigroup and tests every swap in advance. Each test checks the double of the incoming gap and its sums with positive members that survive the step. If every test passes, the list length gives the exact number of swaps. The final gaps are the initial interval through the domain bound together with the original gaps strictly above the selected rank.",
+      "credit": "José Miguel Serradilla-Merinero posed the first part of Question 8.2 in Beyond quasi-ordinarization and established the single-step closure criterion and the orbit invariants used here.",
+      "motivation": "Serradilla-Merinero asked which numerical semigroups keep their additive closure throughout repeated swaps of the least positive member for the gap at a fixed rank. For ranks at least four, the paper gives examples where the first swap succeeds and the second fails.",
+      "statement": "Fix $k\\ge 4$ and a numerical semigroup $S\\subseteq\\mathbb N_0$ of genus $g$ and multiplicity $m\\le L=g-k+1$, with $k\\le g$. Let $A=A_k(S)$ be the $k-1$ largest gaps of $S$. Sort the gaps above $L$ outside $A$ in decreasing order $b_1>\\cdots>b_r$. The positive members of $S$ at most $L$ form an increasing list $p_1<\\cdots<p_r$ of the same length, and $r\\ge 1$.\n\nThe whole natural-domain $T_k$-orbit consists of numerical semigroups if and only if both conditions hold for each $1\\le j\\le r$.\n\n1. $2b_j\\notin A$.\n\n2. For each $a\\in A$, the positive difference $a-b_j$ is outside $(S\\setminus\\{p_1,\\ldots,p_j\\})\\cup\\{b_1,\\ldots,b_{j-1}\\}$.\n\nWhen both tests pass throughout, the orbit has exactly $r$ steps. Its last state is the numerical semigroup $\\mathbb N_0\\setminus([1,L]\\cup A)$ of multiplicity $L+1$.",
+      "title": "A criterion for complete gap-swap orbits"
+    },
+    "zh": {
+      "contribution": "这一判据将初始半群中的两份列表排序，在迭代前即可检验每次交换。每一步检验所加入间隙的两倍，以及它与该步删除后保留的正元素之和。若全部通过，列表长度就是交换次数。终态间隙由截至定义域上界的初始整数区间与原来排在选定名次之前的间隙组成。",
+      "credit": "José Miguel Serradilla-Merinero 在《超越拟普通化》中提出了问题 8.2 的第一问，并证明了这里使用的单步封闭判据和轨道不变量。",
+      "motivation": "Serradilla-Merinero 问，反复删去最小正元素并加入按从大到小数的固定名次上的间隙时，哪些数值半群在整个轨道上都保持加法封闭。论文给出了名次至少为四时第一次交换成功而第二次失败的例子。",
+      "statement": "固定 $k\\ge4$。设 $S\\subseteq\\mathbb N_0$ 是数值半群，亏格为 $g$，重数为 $m$，且 $k\\le g$ 与 $m\\le L=g-k+1$。令 $A=A_k(S)$ 为 $S$ 的 $k-1$ 个最大间隙。将大于 $L$ 且不属于 $A$ 的间隙降序排列为 $b_1>\\cdots>b_r$。$S$ 中不超过 $L$ 的正元素升序排列为 $p_1<\\cdots<p_r$。两表等长，且 $r\\ge1$。\n\n在自然定义域内反复施行 $T_k$，所得完整轨道全部由数值半群组成，当且仅当每个 $1\\le j\\le r$ 都满足以下两个条件。\n\n1. $2b_j\\notin A$。\n\n2. 对每个 $a\\in A$，正整数 $a-b_j$ 不属于 $(S\\setminus\\{p_1,\\ldots,p_j\\})\\cup\\{b_1,\\ldots,b_{j-1}\\}$。\n\n两项检验在每一步都通过时，轨道恰有 $r$ 步，终态是重数为 $L+1$ 的数值半群 $\\mathbb N_0\\setminus([1,L]\\cup A)$。",
+      "title": "完整大空缺交换轨道的判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-220033-2FD8-SerradillaMerineroCompleteGapSwapOrbits",
+  "review_scope": {
+    "boundary_cases": "The initial m ≤ L guarantees at least one swap. The case m = L gives a single swap and an empty previously inserted prefix. Newly removed members lie at or below L, and the inserted gaps are strictly above L. At the endpoint there is no positive member at or below L, and L + 1 is present because every gap in A is larger than the initial kth gap, which is at least L + 1.",
+    "correspondence": {
+      "conclusion": "Both initial lists have the same positive length r. For each proposed step count and last set, a complete orbit exists exactly when both tests pass at all r positions, the step count is r, and the last set is the complement of the union of [1,L] with A. Its multiplicity is L + 1.",
+      "correspondence": "After t raw steps the removed members and inserted gaps are the two initial prefixes of length t. At step j in one-based notation, the remaining set before insertion uses a removed prefix of length j and an inserted prefix of length j − 1. Every possible new closure obstruction is a double or a mixed sum above bⱼ, where the only omissions are the gaps in A. These are exactly the two tests in the frozen Lean predicate.",
+      "definitions": "The rank starts at one from the largest gap. A is the set of the first k − 1 initial gaps, represented by the fixed list upper. The b-list is the remaining initial gaps above L, in decreasing order. The p-list is the initial positive members at most L, in increasing order. Each raw step removes the current least positive member and inserts the current kth largest gap. A complete orbit also requires every state to be a numerical semigroup and the last state to admit no further raw step.",
+      "hypotheses": "The initial object is an additive submonoid of the nonnegative integers with finite complement of size g. The rank k satisfies 4 ≤ k ≤ g, and the initial multiplicity satisfies m ≤ L = g − k + 1.",
+      "reviewer": "site-review-1wCwl2rF6QkMiVjanIF4d10qeVvGQ9z3HBT6THkq7j8",
+      "scope": "This reviews frozen 2FD8 revision 1 and the first sentence of Question 8.2. The polynomial count of type (A) failures is the second question in Question 8.2. The review includes the mathematical derivation, correspondence to the frozen proposition, and the stored English and Simplified Chinese.",
+      "source_statement": "José Miguel Serradilla-Merinero, Beyond quasi-ordinarization: swapping the multiplicity for a large gap, arXiv:2612.26281v1, 16 December 2026, Section 8, Question 8.2, first sentence, page 18. It asks for the eligible starts whose whole orbit consists of numerical semigroups and specifies the endpoint by its gaps. https://arxiv.org/pdf/2612.26281v1#page=18"
+    },
+    "dependencies": "The paper supplies the definitions and domain in Definition 2.2 and Lemma 2.3(4), single-step closure in Proposition 3.1 and Theorem 3.2, the double obstruction in Proposition 3.3(1), and genus and multiplicity invariants in Proposition 5.1. Corollary 5.5 gives the complete-orbit special case with F < 2m, and Proposition 5.6 shows that first-step success alone is insufficient. The Lean file uses Mathlib's additive submonoids, finite set cardinality, finite intervals and list sorting. https://arxiv.org/pdf/2612.26281v1",
+    "domains": "All numerical semigroups on the nonnegative integers with any genus and rank meeting the natural-domain inequalities. The raw transition applies to cofinite sets along the sequence, and closure is a separate requirement on every state from index zero through the exact stopping index.",
+    "nonvacuity": "For k = 4, the semigroup with gaps {1, 2, 4, 5, 7, 8, 10, 11, 13} has L = 6 and succeeds in two swaps, with members 3 and 6 removed and gaps 8 and 7 inserted. The paper's semigroup generated by 6, 7, 15 and 16 passes the first swap and fails the second, since 8 + 9 = 17 and 9 was inserted at the first swap. https://arxiv.org/pdf/2612.26281v1#page=12",
+    "preparer": "site-publication-762c0c67c27f067c85c37b8a94f2148dfea6aa77",
+    "reviewer": "site-review-1wCwl2rF6QkMiVjanIF4d10qeVvGQ9z3HBT6THkq7j8",
+    "source_sha256": "375eaef572c92059741e3c3ce0ea10d9fe9db310eebe2cbae6ba748c9893f58f",
+    "target_digest": "17528d43da055292777c6612ed1607fa6d452cbf9a2957d0709ebb96d44f80fe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Miguel Serradilla-Merinero"
+    ],
+    "locator": "Section 8, Question 8.2, first clause, page 18.",
+    "path": "README.md",
+    "prior_credit": "José Miguel Serradilla-Merinero posed the problem and established the single-step closure criterion and orbit invariants.",
+    "revision": "762c0c67c27f067c85c37b8a94f2148dfea6aa77",
+    "sha256": "375eaef572c92059741e3c3ce0ea10d9fe9db310eebe2cbae6ba748c9893f58f"
+  },
+  "source_digest": "375eaef572c92059741e3c3ce0ea10d9fe9db310eebe2cbae6ba748c9893f58f",
+  "sources": {
+    "README.md": {
+      "sha256": "375eaef572c92059741e3c3ce0ea10d9fe9db310eebe2cbae6ba748c9893f58f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Submonoid.Defs\nimport Mathlib.Data.Finset.Sort\nimport Mathlib.Data.Set.Card\nimport Mathlib.Order.Interval.Finset.Nat\n\n/-- The complement in the nonnegative integers. -/\ndef serradillaGaps (U : Set ℕ) : Set ℕ :=\n  {n | n ∉ U}\n\ndef serradillaLargerGaps (U : Set ℕ) (f : ℕ) : Set ℕ :=\n  {n | f < n ∧ n ∈ serradillaGaps U}\n\n/-- Rank is counted down from the largest gap, starting at one. -/\ndef serradillaIsKthGap (U : Set ℕ) (k f : ℕ) : Prop :=\n  f ∈ serradillaGaps U ∧ (serradillaLargerGaps U f).ncard + 1 = k\n\ndef serradillaPositiveMembers (U : Set ℕ) : Set ℕ :=\n  {n | 0 < n ∧ n ∈ U}\n\n/-- Given genus `g`, the natural domain is `1 ≤ k ≤ g` and `m + k ≤ g + 1`. -/\ndef serradillaNaturalDomain (g k : ℕ) (U : Set ℕ) : Prop :=\n  1 ≤ k ∧ k ≤ g ∧\n    ∃ m : ℕ, IsLeast (serradillaPositiveMembers U) m ∧ m + k ≤ g + 1\n\n/-- A raw natural-domain step removes the current least positive member and inserts\nthe current kth largest gap. The output is a set of naturals, which can fail closure. -/\ndef serradillaGapSwap (g k : ℕ) (U V : Set ℕ) : Prop :=\n  (serradillaGaps U).Finite ∧ (serradillaGaps U).ncard = g ∧ 1 ≤ k ∧ k ≤ g ∧\n    ∃ m f : ℕ, IsLeast (serradillaPositiveMembers U) m ∧ m + k ≤ g + 1 ∧\n      serradillaIsKthGap U k f ∧ V = (U \\ {m}) ∪ {f}\n\ndef serradillaIsNumericalSemigroup (U : Set ℕ) : Prop :=\n  0 ∈ U ∧ (∀ x ∈ U, ∀ y ∈ U, x + y ∈ U) ∧ (serradillaGaps U).Finite\n\n/-- All states, including the endpoint, are numerical semigroups, and the\nendpoint has no further natural-domain swap. -/\ndef serradillaCompleteOrbit (g k : ℕ) (start : Set ℕ) (steps : ℕ) (last : Set ℕ) : Prop :=\n  ∃ orbit : ℕ → Set ℕ,\n    orbit 0 = start ∧\n    (∀ j < steps, serradillaGapSwap g k (orbit j) (orbit (j + 1))) ∧\n    (∀ j ≤ steps, serradillaIsNumericalSemigroup (orbit j)) ∧\n    orbit steps = last ∧ (¬ ∃ next, serradillaGapSwap g k last next)\n\n/-- The initial positive members at most `L`, in increasing order. -/\nnoncomputable def serradillaInitialMembers (U : Set ℕ) (L : ℕ) : List ℕ := by\n  classical\n  exact ((Finset.Icc 1 L).filter (fun n => n ∈ U)).sort (· ≤ ·)\n\n/-- All initial gaps in decreasing order. -/\nnoncomputable def serradillaInitialGaps (U : Set ℕ) (h : (serradillaGaps U).Finite) : List ℕ :=\n  h.toFinset.sort (· ≥ ·)\n\n/-- The tests use only the initial set and lists. At zero-based position `j`,\nthe removed prefix has length `j + 1` and the previously inserted prefix has length `j`. -/\ndef serradillaFiniteTests (U : Set ℕ) (upper members later : List ℕ) : Prop :=\n  ∀ j : Fin later.length,\n    let b := later.get j\n    2 * b ∉ upper ∧\n      ∀ a ∈ upper,\n        ¬ ((a - b ∈ U ∧ a - b ∉ members.take (j.val + 1)) ∨ a - b ∈ later.take j.val)\n\n/-- Serradilla-Merinero, arXiv:2612.26281v1, §8, Question 8.2, first clause. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 4 ≤ k → ∀ (g : ℕ) (S : AddSubmonoid ℕ),\n    ∀ h : (serradillaGaps (S : Set ℕ)).Finite,\n      (serradillaGaps (S : Set ℕ)).ncard = g → serradillaNaturalDomain g k S →\n      let L := g - k + 1\n      let gaps := serradillaInitialGaps S h\n      let upper := gaps.take (k - 1)\n      let members := serradillaInitialMembers S L\n      let later := (gaps.drop (k - 1)).filter (fun n => L < n)\n      0 < members.length ∧ members.length = later.length ∧\n        ∀ (steps : ℕ) (last : Set ℕ),\n          serradillaCompleteOrbit g k S steps last ↔\n            serradillaFiniteTests S upper members later ∧\n              steps = members.length ∧ last = {n | n ∉ Set.Icc 1 L ∧ n ∉ upper}\n",
+    "state": "preparing",
+    "target_digest": "17528d43da055292777c6612ed1607fa6d452cbf9a2957d0709ebb96d44f80fe"
+  },
+  "target_id": "proposition"
+}
