@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-220033-2FD8-SerradillaMerineroCompleteGapSwapOrbits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "17528d43da055292777c6612ed1607fa6d452cbf9a2957d0709ebb96d44f80fe",
+      "source": {
+        "revision": "762c0c67c27f067c85c37b8a94f2148dfea6aa77",
+        "path": "README.md",
+        "sha256": "375eaef572c92059741e3c3ce0ea10d9fe9db310eebe2cbae6ba748c9893f58f",
+        "authors": [
+          "José Miguel Serradilla-Merinero"
+        ],
+        "locator": "Section 8, Question 8.2, first clause, page 18.",
+        "prior_credit": "José Miguel Serradilla-Merinero posed the problem and established the single-step closure criterion and orbit invariants."
+      },
+      "reading": {
+        "en": {
+          "statement": "Fix $k\\ge 4$ and a numerical semigroup $S\\subseteq\\mathbb N_0$ of genus $g$ and multiplicity $m\\le L=g-k+1$, with $k\\le g$. Let $A=A_k(S)$ be the $k-1$ largest gaps of $S$. Sort the gaps above $L$ outside $A$ in decreasing order $b_1>\\cdots>b_r$. The positive members of $S$ at most $L$ form an increasing list $p_1<\\cdots<p_r$ of the same length, and $r\\ge 1$.\n\nThe whole natural-domain $T_k$-orbit consists of numerical semigroups if and only if both conditions hold for each $1\\le j\\le r$.\n\n1. $2b_j\\notin A$.\n\n2. For each $a\\in A$, the positive difference $a-b_j$ is outside $(S\\setminus\\{p_1,\\ldots,p_j\\})\\cup\\{b_1,\\ldots,b_{j-1}\\}$.\n\nWhen both tests pass throughout, the orbit has exactly $r$ steps. Its last state is the numerical semigroup $\\mathbb N_0\\setminus([1,L]\\cup A)$ of multiplicity $L+1$.",
+          "title": "A criterion for complete gap-swap orbits",
+          "value": "Classify the initial semigroups whose whole orbit is valid, with the exact stopping state."
+        },
+        "zh": {
+          "statement": "固定 $k\\ge4$。设 $S\\subseteq\\mathbb N_0$ 是数值半群，亏格为 $g$，重数为 $m$，且 $k\\le g$ 与 $m\\le L=g-k+1$。令 $A=A_k(S)$ 为 $S$ 的 $k-1$ 个最大间隙。将大于 $L$ 且不属于 $A$ 的间隙降序排列为 $b_1>\\cdots>b_r$。$S$ 中不超过 $L$ 的正元素升序排列为 $p_1<\\cdots<p_r$。两表等长，且 $r\\ge1$。\n\n在自然定义域内反复施行 $T_k$，所得完整轨道全部由数值半群组成，当且仅当每个 $1\\le j\\le r$ 都满足以下两个条件。\n\n1. $2b_j\\notin A$。\n\n2. 对每个 $a\\in A$，正整数 $a-b_j$ 不属于 $(S\\setminus\\{p_1,\\ldots,p_j\\})\\cup\\{b_1,\\ldots,b_{j-1}\\}$。\n\n两项检验在每一步都通过时，轨道恰有 $r$ 步，终态是重数为 $L+1$ 的数值半群 $\\mathbb N_0\\setminus([1,L]\\cup A)$。",
+          "title": "完整大空缺交换轨道的判据",
+          "value": "刻画全程保持数值半群的初始半群，并确定停止时的状态。"
+        }
+      }
+    }
+  }
 }
